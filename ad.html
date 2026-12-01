@@ -1,0 +1,21 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>ad</title>
+<style>html,body{margin:0;padding:0;overflow:hidden;background:transparent}</style>
+</head>
+<body>
+<script>
+  // A 320x50 Adsterra banner for the key in ?key=. Anything but 32 hex characters renders nothing.
+  (function () {
+    var key = new URLSearchParams(location.search).get('key') || '';
+    if (!/^[0-9a-f]{32}$/.test(key)) return;
+    window.atOptions = { key: key, format: 'iframe', height: 50, width: 320, params: {} };
+    // Parser-inserted, exactly like Adsterra's snippet. The key is validated above, so it cannot break out of the tag.
+    document.write('<script data-cfasync="false" src="https://bauval.org/22/' + key + '"><\/script>');
+  })();
+</script>
+</body>
+</html>
